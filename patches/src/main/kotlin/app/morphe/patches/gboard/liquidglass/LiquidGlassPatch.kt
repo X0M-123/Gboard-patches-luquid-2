@@ -1,6 +1,6 @@
 package app.morphe.patches.gboard.liquidglass
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
+import app.morphe.patcher.patch.Compatibility
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.booleanOption
 import app.morphe.patcher.patch.bytecodePatch
@@ -103,7 +103,10 @@ val liquidGlassPatch = bytecodePatch(
     dependsOn(liquidGlassResourcePatch)
 
     compatibleWith(
-        "com.google.android.inputmethod.latin",
+        Compatibility(
+            name = "Gboard",
+            packageName = "com.google.android.inputmethod.latin",
+        ),
     )
 
     extendWith("extensions/liquid-glass.mpe")
@@ -166,10 +169,10 @@ val liquidGlassPatch = bytecodePatch(
         // Android framework callbacks (onWindowShown / setInputView) cannot be obfuscated by R8.
         var hookedCount = 0
 
-        classes.forEach { classDef ->
+        classDefForEach { classDef ->
             val type = classDef.type
             if (!type.startsWith("Lcom/google/android/") && !type.startsWith("Lcom/android/inputmethod/")) {
-                return@forEach
+                return@classDefForEach
             }
 
             val hasOnWindowShown = classDef.methods.any {
@@ -182,9 +185,9 @@ val liquidGlassPatch = bytecodePatch(
                     it.returnType == "V"
             }
 
-            if (!hasOnWindowShown && !hasSetInputView) return@forEach
+            if (!hasOnWindowShown && !hasSetInputView) return@classDefForEach
 
-            val mutableClass = proxy(classDef).mutableClass
+            val mutableClass = mutableClassDefBy(classDef)
 
             if (hasOnWindowShown) {
                 mutableClass.methods.firstOrNull {
