@@ -1,5 +1,122 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file. If you are not using semantic release, then on every release regenerate this file by running \"./gradlew generatePatchesList\" and commit patches-list.json with patches-bundle.json",
-  "version": "0.0.0",
-  "patches": []
+  "version": "1.0.0-dev.1",
+  "patches": [
+    {
+      "name": "Example Patch",
+      "description": "Example patch to start with.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.example.app",
+          "name": "XYZ app",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#FF0045",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.0.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            },
+            {
+              "version": "1.0.2",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Liquid Glass background",
+      "description": "Makes the Gboard background semi-transparent like liquid glass with live blur, subtle border glow, transparent header/clipboard, and glass press ripple while keeping letters 100% opaque.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.google.android.inputmethod.latin",
+          "name": "Gboard",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "blurRadius",
+          "title": "Live blur radius (px)",
+          "description": "Real-time background blur intensity on Android 12+ (0 disables blur, recommended 24-48).",
+          "required": false,
+          "type": "kotlin.Int",
+          "default": 34,
+          "values": null
+        },
+        {
+          "key": "glassAlpha",
+          "title": "Glass opacity (0-200)",
+          "description": "Opacity of the frosted glass tint (lower = more see-through, default 72 ~= 28%).",
+          "required": false,
+          "type": "kotlin.Int",
+          "default": 72,
+          "values": null
+        },
+        {
+          "key": "cornerRadiusDp",
+          "title": "Top corner radius (dp)",
+          "description": "Corner rounding at the top of the liquid glass keyboard surface.",
+          "required": false,
+          "type": "kotlin.Int",
+          "default": 22,
+          "values": null
+        },
+        {
+          "key": "enableBorder",
+          "title": "Luminous glass border",
+          "description": "Adds a crisp 1dp glowing glass rim around the keyboard surface.",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": true,
+          "values": null
+        },
+        {
+          "key": "enableTransparentHeader",
+          "title": "Transparent suggestion & clipboard bar",
+          "description": "Applies frosted glass styling to the suggestion strip, toolbar, and clipboard panel.",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": true,
+          "values": null
+        },
+        {
+          "key": "enableRipple",
+          "title": "Glass press ripple",
+          "description": "Adds a soft luminous ripple highlight when pressing keys without dimming letters.",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": true,
+          "values": null
+        }
+      ]
+    }
+  ]
 }
