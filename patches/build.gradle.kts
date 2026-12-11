@@ -11,7 +11,3 @@ patches {
         license = "GNU General Public License v3.0"
     }
 }
-
-dependencies {
-    implementation(project(":extensions:liquid-glass"))
-}
