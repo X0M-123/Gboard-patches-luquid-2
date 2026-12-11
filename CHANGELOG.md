@@ -1,3 +1,9 @@
+## [1.0.0-dev.3](https://github.com/X0M-123/Gboard-patches-luquid-2/compare/v1.0.0-dev.2...v1.0.0-dev.3) (2026-12-11)
+
+### ✨ New Features
+
+* clone package as separate Gboard Glass app ([39b7c0b](https://github.com/X0M-123/Gboard-patches-luquid-2/commit/39b7c0be3b432bf88ea1382b2f1136552902695f))
+
 ## [1.0.0-dev.2](https://github.com/X0M-123/Gboard-patches-luquid-2/compare/v1.0.0-dev.1...v1.0.0-dev.2) (2026-12-11)
 
 ### 🐛 Bug Fixes

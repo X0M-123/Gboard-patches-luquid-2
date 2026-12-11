@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.0.0-dev.2** (`dev`) · **2 patches** across **2 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.0.0-dev.3** (`dev`) · **2 patches** across **2 apps** · back to [README](README.md)
 
 ---
 
@@ -8,7 +8,7 @@
 
 | Patch | Details |
 |---|---|
-| **Liquid Glass background** | Makes the Gboard background semi-transparent like liquid glass with live blur, subtle border glow, transparent header/clipboard, and glass press ripple while keeping letters 100% opaque.<br><sub>Options: Live blur radius (px), Glass opacity (0-200), Top corner radius (dp), +3 more</sub> |
+| **Liquid Glass background** | Makes the Gboard background semi-transparent like liquid glass with live blur, subtle border glow, transparent header/clipboard, and glass press ripple while keeping letters 100% opaque. Installs as separate Gboard Glass app.<br><sub>Options: Live blur radius (px), Glass opacity (0-200), Top corner radius (dp), +3 more</sub> |
 
 ---
 
