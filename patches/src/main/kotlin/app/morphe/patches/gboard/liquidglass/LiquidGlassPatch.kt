@@ -172,7 +172,13 @@ val liquidGlassPatch = bytecodePatch(
 
         classDefForEach { classDef ->
             val type = classDef.type
-            if (!type.startsWith("Lcom/google/android/") && !type.startsWith("Lcom/android/inputmethod/")) {
+            if (type.startsWith("Lapp/morphe/") ||
+                type.startsWith("Landroid/") ||
+                type.startsWith("Landroidx/") ||
+                type.startsWith("Lkotlin/") ||
+                type.startsWith("Lkotlinx/") ||
+                type.startsWith("Ljava/")
+            ) {
                 return@classDefForEach
             }
 
