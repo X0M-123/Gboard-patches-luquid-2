@@ -1,3 +1,9 @@
+## [1.0.0-dev.2](https://github.com/X0M-123/Gboard-patches-luquid-2/compare/v1.0.0-dev.1...v1.0.0-dev.2) (2026-12-11)
+
+### 🐛 Bug Fixes
+
+* support obfuscated Gboard packages ([2ee9b76](https://github.com/X0M-123/Gboard-patches-luquid-2/commit/2ee9b761750e04d8abc501bd87f0874d68069aec))
+
 ## 1.0.0-dev.1 (2026-12-11)
 
 ### ✨ New Features
