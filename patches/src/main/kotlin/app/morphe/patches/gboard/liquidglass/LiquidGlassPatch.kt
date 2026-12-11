@@ -15,15 +15,84 @@ private const val HOOK_CLASS = "Lapp/morphe/extension/gboard/liquidglass/LiquidG
 
 /**
  * Resource patch:
- * 1. Injects Liquid Glass XML drawables into Gboard resources.
- * 2. Lowers alpha of solid keyboard background color entries in colors.xml
+ * 1. Clones package name, authorities, and custom permissions so Gboard installs
+ *    side-by-side as "Gboard Glass" without conflicting with system Gboard.
+ * 2. Injects Liquid Glass XML drawables into Gboard resources.
+ * 3. Lowers alpha of solid keyboard background color entries in colors.xml
  *    while strictly preserving all letter, text, glyph, and icon colors at 100% opacity.
  */
 internal val liquidGlassResourcePatch = resourcePatch(
-    description = "Adds Liquid Glass drawables and translucent background color fallbacks.",
+    description = "Clones Gboard package for side-by-side install and adds Liquid Glass resources.",
 ) {
     execute {
-        // 1. Copy custom Liquid Glass drawables into res/drawable/
+        // 1. Change package name, authorities, and custom permissions in AndroidManifest.xml
+        document("AndroidManifest.xml").use { doc ->
+            val manifest = doc.documentElement
+            val oldPkg = manifest.getAttribute("package")
+                .ifBlank { "com.google.android.inputmethod.latin" }
+            val newPkg = "$oldPkg.glass"
+
+            val allElements = doc.getElementsByTagName("*")
+            val renamedPermissions = mutableMapOf<String, String>()
+
+            // Collect custom permissions defined by Gboard to avoid duplicate permission conflicts
+            for (i in 0 until allElements.length) {
+                val el = allElements.item(i) as? Element ?: continue
+                if (el.tagName == "permission") {
+                    val permName = el.getAttribute("android:name")
+                    if (permName.isNotBlank()) {
+                        val newPerm = if (permName.contains(oldPkg)) {
+                            permName.replace(oldPkg, newPkg)
+                        } else {
+                            "$permName.glass"
+                        }
+                        renamedPermissions[permName] = newPerm
+                        el.setAttribute("android:name", newPerm)
+                    }
+                }
+            }
+
+            // Expand relative class names, rename authorities, update permission refs, and set app label
+            for (i in 0 until allElements.length) {
+                val el = allElements.item(i) as? Element ?: continue
+
+                val androidName = el.getAttribute("android:name")
+                if (androidName.startsWith(".")) {
+                    el.setAttribute("android:name", "$oldPkg$androidName")
+                }
+
+                if (el.tagName == "uses-permission" && renamedPermissions.containsKey(androidName)) {
+                    el.setAttribute("android:name", renamedPermissions[androidName])
+                }
+
+                for (permAttr in listOf("android:permission", "android:readPermission", "android:writePermission")) {
+                    val permVal = el.getAttribute(permAttr)
+                    if (permVal.isNotBlank() && renamedPermissions.containsKey(permVal)) {
+                        el.setAttribute(permAttr, renamedPermissions[permVal])
+                    }
+                }
+
+                if (el.hasAttribute("android:authorities")) {
+                    val oldAuth = el.getAttribute("android:authorities")
+                    val newAuth = oldAuth.split(";").joinToString(";") { part ->
+                        when {
+                            part.isBlank() -> part
+                            part.contains(oldPkg) -> part.replace(oldPkg, newPkg)
+                            else -> "$part.glass"
+                        }
+                    }
+                    el.setAttribute("android:authorities", newAuth)
+                }
+
+                if (el.tagName == "application") {
+                    el.setAttribute("android:label", "Gboard Glass")
+                }
+            }
+
+            manifest.setAttribute("package", newPkg)
+        }
+
+        // 2. Copy custom Liquid Glass drawables into res/drawable/
         val drawableDir = get("res/drawable").apply { mkdirs() }
         val drawables = listOf(
             "liquid_glass_bg.xml",
@@ -38,7 +107,7 @@ internal val liquidGlassResourcePatch = resourcePatch(
             }
         }
 
-        // 2. Patch solid keyboard background colors while protecting letters/icons
+        // 3. Patch solid keyboard background colors while protecting letters/icons
         val colorFiles = listOf(
             "res/values/colors.xml",
             "res/values-night/colors.xml",
@@ -99,7 +168,7 @@ private fun applyTranslucentHex(hex: String, alphaHex: String): String {
 @Suppress("unused")
 val liquidGlassPatch = bytecodePatch(
     name = "Liquid Glass background",
-    description = "Makes the Gboard background semi-transparent like liquid glass with live blur, subtle border glow, transparent header/clipboard, and glass press ripple while keeping letters 100% opaque.",
+    description = "Makes the Gboard background semi-transparent like liquid glass with live blur, subtle border glow, transparent header/clipboard, and glass press ripple while keeping letters 100% opaque. Installs as separate Gboard Glass app.",
 ) {
     dependsOn(liquidGlassResourcePatch)
 
